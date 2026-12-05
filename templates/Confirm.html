@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Booking Confirmed!</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f5f5f0; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: #1a1a1a; padding: 16px 32px; }
+    header h1 { color: #fff; font-size: 20px; }
+    header h1 span { color: #EF9F27; }
+    .center { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 16px; }
+    .card { background: #fff; border-radius: 16px; border: 1px solid #e8e8e3; padding: 36px; max-width: 480px; width: 100%; text-align: center; }
+    .tick { font-size: 56px; margin-bottom: 16px; }
+    .card h2 { font-size: 22px; color: #1a1a1a; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: #888; margin-bottom: 24px; }
+    .details { background: #f9f9f6; border-radius: 10px; padding: 18px; text-align: left; margin-bottom: 24px; }
+    .row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #eee; font-size: 13px; }
+    .row:last-child { border-bottom: none; }
+    .row span:first-child { color: #888; }
+    .row span:last-child { font-weight: 600; color: #1a1a1a; }
+    .seats-box { background: #d4f5e2; border: 1px solid #1D9E75; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #0f6e56; font-weight: 600; margin-bottom: 20px; }
+    .amount { font-size: 22px; font-weight: 700; color: #EF9F27; margin-bottom: 20px; }
+    .btns { display: flex; gap: 10px; }
+    a.btn { flex: 1; padding: 11px; border-radius: 9px; font-size: 13px; font-weight: 600; text-decoration: none; text-align: center; }
+    a.btn-gold { background: #EF9F27; color: #412402; }
+    a.btn-outline { border: 1.5px solid #ddd; color: #444; }
+    a.btn-gold:hover { background: #d48c1f; }
+    a.btn-outline:hover { background: #f5f5f0; }
+  </style>
+</head>
+<body>
+<header><h1>Cine<span>Book</span></h1></header>
+<div class="center">
+  <div class="card">
+    <div class="tick">🎉</div>
+    <h2>Booking Confirmed!</h2>
+    <p>Your tickets are booked successfully. Enjoy the movie!</p>
+
+    <div class="details">
+      <div class="row"><span>Booking ID</span><span>#{{ booking_id }}</span></div>
+      <div class="row"><span>Name</span><span>{{ name }}</span></div>
+      <div class="row"><span>Movie</span><span>{{ movie }}</span></div>
+      <div class="row"><span>Theatre</span><span>{{ theatre }}</span></div>
+      <div class="row"><span>Show</span><span>{{ show_time }} · {{ show_date }}</span></div>
+      <div class="row"><span>Seat type</span><span>{{ seat_type }}</span></div>
+    </div>
+
+    <div class="seats-box">🪑 Allotted seats: {{ seats }}</div>
+    <div class="amount">Total: ₹{{ amount }}</div>
+
+    <div class="btns">
+      <a href="/" class="btn btn-gold">Book Another</a>
+      <a href="/dashboard" class="btn btn-outline">View All Bookings</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>CineBook — Select Theatre</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f5f5f0; min-height: 100vh; }
+    header { background: #1a1a1a; padding: 16px 32px; }
+    header h1 { color: #fff; font-size: 20px; }
+    header h1 span { color: #EF9F27; }
+    .steps { display: flex; justify-content: center; gap: 0; margin: 28px auto; max-width: 600px; }
+    .step { flex: 1; text-align: center; font-size: 12px; padding: 8px; border-bottom: 3px solid #ddd; color: #aaa; }
+    .step.active { border-color: #EF9F27; color: #EF9F27; font-weight: 600; }
+    .step.done { border-color: #1D9E75; color: #1D9E75; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #e8e8e3; padding: 32px; max-width: 480px; margin: 0 auto; }
+    .card h2 { font-size: 18px; margin-bottom: 24px; color: #1a1a1a; }
+    label { font-size: 12px; color: #666; display: block; margin-bottom: 5px; margin-top: 16px; }
+    select, input { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; color: #1a1a1a; background: #fafafa; outline: none; }
+    select:focus, input:focus { border-color: #EF9F27; }
+    label:first-child { margin-top: 0; }
+    button { width: 100%; margin-top: 24px; padding: 12px; background: #EF9F27; border: none; border-radius: 9px; font-size: 14px; font-weight: 600; color: #412402; cursor: pointer; }
+    button:hover { background: #d48c1f; }
+  </style>
+</head>
+<body>
+<header><h1>Cine<span>Book</span></h1></header>
+
+<div class="steps">
+  <div class="step active">1. Theatre</div>
+  <div class="step">2. Movie</div>
+  <div class="step">3. Timing</div>
+  <div class="step">4. Seats</div>
+</div>
+
+<div class="card">
+  <h2>🏙 Select City & Theatre</h2>
+  <form method="POST" action="/step2">
+    <label>City</label>
+    <select name="city" required>
+      <option value="">Select city</option>
+      <option>Bangalore</option>
+      <option>Mumbai</option>
+      <option>Delhi</option>
+      <option>Chennai</option>
+      <option>Hyderabad</option>
+    </select>
+    <label>Theatre</label>
+    <select name="theatre" required>
+      <option value="">Select theatre</option>
+      <option>PVR Cinemas</option>
+      <option>INOX</option>
+      <option>Cinepolis</option>
+      <option>Gopalan Cinemas</option>
+      <option>SPI Cinemas</option>
+    </select>
+    <button type="submit">Next → Select Movie</button>
+  </form>
+</div>
+</body>
+</html>

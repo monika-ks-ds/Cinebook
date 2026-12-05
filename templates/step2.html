@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>CineBook — Select Movie</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f5f5f0; min-height: 100vh; }
+    header { background: #1a1a1a; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; }
+    header h1 { color: #fff; font-size: 20px; }
+    header h1 span { color: #EF9F27; }
+    header a { color: #888; font-size: 12px; text-decoration: none; }
+    .steps { display: flex; justify-content: center; gap: 0; margin: 28px auto; max-width: 600px; }
+    .step { flex: 1; text-align: center; font-size: 12px; padding: 8px; border-bottom: 3px solid #ddd; color: #aaa; }
+    .step.active { border-color: #EF9F27; color: #EF9F27; font-weight: 600; }
+    .step.done { border-color: #1D9E75; color: #1D9E75; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #e8e8e3; padding: 32px; max-width: 520px; margin: 0 auto; }
+    .card h2 { font-size: 18px; margin-bottom: 8px; color: #1a1a1a; }
+    .subtitle { font-size: 13px; color: #888; margin-bottom: 24px; }
+    .movies { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+    .movie-card { border: 2px solid #eee; border-radius: 10px; padding: 16px; cursor: pointer; transition: all 0.15s; text-align: center; }
+    .movie-card:hover { border-color: #EF9F27; background: #fffbf4; }
+    .movie-card.selected { border-color: #EF9F27; background: #fffbf4; }
+    .movie-emoji { font-size: 28px; margin-bottom: 8px; }
+    .movie-name { font-size: 13px; font-weight: 600; color: #1a1a1a; }
+    .movie-genre { font-size: 11px; color: #888; margin-top: 3px; }
+    input[type="hidden"] { display: none; }
+    button { width: 100%; padding: 12px; background: #EF9F27; border: none; border-radius: 9px; font-size: 14px; font-weight: 600; color: #412402; cursor: pointer; }
+    button:hover { background: #d48c1f; }
+    button:disabled { background: #ddd; color: #999; cursor: not-allowed; }
+    .back { display: inline-block; margin: 16px auto; text-align: center; width: 100%; font-size: 12px; color: #888; text-decoration: none; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Cine<span>Book</span></h1>
+  <a href="/">← Change Theatre</a>
+</header>
+
+<div class="steps">
+  <div class="step done">1. Theatre ✓</div>
+  <div class="step active">2. Movie</div>
+  <div class="step">3. Timing</div>
+  <div class="step">4. Seats</div>
+</div>
+
+<div class="card">
+  <h2>🎬 Select a Movie</h2>
+  <div class="subtitle">{{ theatre }} · {{ city }}</div>
+
+  <form method="POST" action="/step3" id="movieForm">
+    <input type="hidden" name="movie" id="selectedMovie" value="" required/>
+    <div class="movies">
+      <div class="movie-card" onclick="selectMovie('Inception', this)">
+        <div class="movie-emoji">🌀</div>
+        <div class="movie-name">Inception</div>
+        <div class="movie-genre">Sci-Fi · English</div>
+      </div>
+      <div class="movie-card" onclick="selectMovie('KGF Chapter 2', this)">
+        <div class="movie-emoji">⚔️</div>
+        <div class="movie-name">KGF Chapter 2</div>
+        <div class="movie-genre">Action · Kannada</div>
+      </div>
+      <div class="movie-card" onclick="selectMovie('RRR', this)">
+        <div class="movie-emoji">🔥</div>
+        <div class="movie-name">RRR</div>
+        <div class="movie-genre">Drama · Telugu</div>
+      </div>
+      <div class="movie-card" onclick="selectMovie('Leo', this)">
+        <div class="movie-emoji">🦁</div>
+        <div class="movie-name">Leo</div>
+        <div class="movie-genre">Action · Tamil</div>
+      </div>
+    </div>
+    <button type="submit" id="nextBtn" disabled>Next → Select Timing</button>
+  </form>
+</div>
+
+<script>
+function selectMovie(name, el) {
+  document.querySelectorAll('.movie-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('selectedMovie').value = name;
+  document.getElementById('nextBtn').disabled = false;
+}
+</script>
+</body>
+</html>

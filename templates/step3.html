@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>CineBook — Select Timing</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f5f5f0; min-height: 100vh; }
+    header { background: #1a1a1a; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; }
+    header h1 { color: #fff; font-size: 20px; }
+    header h1 span { color: #EF9F27; }
+    header a { color: #888; font-size: 12px; text-decoration: none; }
+    .steps { display: flex; justify-content: center; gap: 0; margin: 28px auto; max-width: 600px; }
+    .step { flex: 1; text-align: center; font-size: 12px; padding: 8px; border-bottom: 3px solid #ddd; color: #aaa; }
+    .step.active { border-color: #EF9F27; color: #EF9F27; font-weight: 600; }
+    .step.done { border-color: #1D9E75; color: #1D9E75; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #e8e8e3; padding: 32px; max-width: 520px; margin: 0 auto; }
+    .card h2 { font-size: 18px; margin-bottom: 8px; }
+    .subtitle { font-size: 13px; color: #888; margin-bottom: 24px; }
+    label { font-size: 12px; color: #666; display: block; margin-bottom: 5px; margin-top: 16px; }
+    label:first-of-type { margin-top: 0; }
+    select, input[type="date"] { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; color: #1a1a1a; background: #fafafa; outline: none; }
+    select:focus, input:focus { border-color: #EF9F27; }
+    .timings { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px; margin-bottom: 16px; }
+    .timing-btn { border: 2px solid #eee; border-radius: 9px; padding: 12px 6px; text-align: center; cursor: pointer; transition: all 0.15s; }
+    .timing-btn:hover { border-color: #EF9F27; background: #fffbf4; }
+    .timing-btn.selected { border-color: #EF9F27; background: #fffbf4; }
+    .timing-time { font-size: 14px; font-weight: 600; color: #1a1a1a; }
+    .timing-label { font-size: 10px; color: #888; margin-top: 3px; }
+    input[type="hidden"] { display: none; }
+    button[type="submit"] { width: 100%; margin-top: 20px; padding: 12px; background: #EF9F27; border: none; border-radius: 9px; font-size: 14px; font-weight: 600; color: #412402; cursor: pointer; }
+    button[type="submit"]:hover { background: #d48c1f; }
+    button[type="submit"]:disabled { background: #ddd; color: #999; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Cine<span>Book</span></h1>
+  <a href="/step2" onclick="history.back(); return false;">← Change Movie</a>
+</header>
+
+<div class="steps">
+  <div class="step done">1. Theatre ✓</div>
+  <div class="step done">2. Movie ✓</div>
+  <div class="step active">3. Timing</div>
+  <div class="step">4. Seats</div>
+</div>
+
+<div class="card">
+  <h2>🕐 Select Show Timing</h2>
+  <div class="subtitle">{{ movie }} · {{ theatre }}</div>
+
+  <form method="POST" action="/step4">
+    <input type="hidden" name="show_time" id="selectedTime" value="" required/>
+
+    <label>Date</label>
+    <input type="date" name="show_date" id="show_date" required/>
+
+    <label>Show Time</label>
+    <div class="timings">
+      <div class="timing-btn" onclick="selectTime('10:00 AM', this)">
+        <div class="timing-time">10:00 AM</div>
+        <div class="timing-label">Morning</div>
+      </div>
+      <div class="timing-btn" onclick="selectTime('02:00 PM', this)">
+        <div class="timing-time">02:00 PM</div>
+        <div class="timing-label">Afternoon</div>
+      </div>
+      <div class="timing-btn" onclick="selectTime('06:00 PM', this)">
+        <div class="timing-time">06:00 PM</div>
+        <div class="timing-label">Evening</div>
+      </div>
+      <div class="timing-btn" onclick="selectTime('09:30 PM', this)">
+        <div class="timing-time">09:30 PM</div>
+        <div class="timing-label">Night</div>
+      </div>
+    </div>
+
+    <label>Seat Type</label>
+    <select name="seat_type">
+      <option value="Regular">Regular — ₹200</option>
+      <option value="Premium">Premium — ₹300</option>
+      <option value="VIP">VIP — ₹500</option>
+    </select>
+
+    <button type="submit" id="nextBtn" disabled>Next → View Seats</button>
+  </form>
+</div>
+
+<script>
+  // set today as default date
+  document.getElementById('show_date').value = new Date().toISOString().split('T')[0];
+
+  function selectTime(time, el) {
+    document.querySelectorAll('.timing-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('selectedTime').value = time;
+    document.getElementById('nextBtn').disabled = false;
+  }
+</script>
+</body>
+</html>

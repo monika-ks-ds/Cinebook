@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Error</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f5f5f0; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #e8e8e3; padding: 36px; max-width: 400px; text-align: center; }
+    .icon { font-size: 48px; margin-bottom: 16px; }
+    h2 { font-size: 18px; color: #1a1a1a; margin-bottom: 10px; }
+    p { font-size: 13px; color: #888; margin-bottom: 24px; }
+    a { display: inline-block; padding: 10px 24px; background: #EF9F27; color: #412402; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 13px; }
+    a:hover { background: #d48c1f; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">❌</div>
+    <h2>Booking Failed</h2>
+    <p>{{ msg }}</p>
+    <a href="javascript:history.back()">← Go Back</a>
+  </div>
+</body>
+</html>
